@@ -59,8 +59,12 @@ const initialBuild = {
   storage:"ssd-1tb", psu:"psu-650", case:"case-air", cooler:"cooler-224"
 };
 
-function SidebarExtras({ active, setActive }) {
+function SidebarWorkspaceTools() {
   const sidebar = useSidebar();
+  return <div className="sidebar-main"><span className="eyebrow">BUILD WORKSPACE</span><b>Твоя конфигурация</b><small>Собери систему под свои задачи</small><Button size="sm" onClick={sidebar.toggleSidebar} icon={<SlidersHorizontal size={15}/>}>Настроить вид</Button></div>;
+}
+
+function SidebarExtras({ active, setActive }) {
   return (
     <>
       <SidebarProvider defaultOpen>
@@ -103,7 +107,7 @@ function SidebarExtras({ active, setActive }) {
             <SidebarFooter><div className="sidebar-status"><span className="status-dot"/><span>Система готова</span></div></SidebarFooter>
           </Sidebar>
           <SidebarInset>
-            <div className="sidebar-main"><span className="eyebrow">BUILD WORKSPACE</span><b>Твоя конфигурация</b><small>Собери систему под свои задачи</small><Button size="sm" onClick={sidebar.toggleSidebar} icon={<SlidersHorizontal size={15}/>}>Настроить вид</Button></div>
+            <SidebarWorkspaceTools />
           </SidebarInset>
         </div>
       </SidebarProvider>
@@ -297,7 +301,7 @@ export default function App() {
         </div>
 
         <section className="catalog-section">
-          <div className="section-head"><div><span className="eyebrow">05 — PARTS LIBRARY</span><h2>Быстрый подбор</h2></div><div className="catalog-controls"><SearchField aria-label="Поиск по каталогу" placeholder="Поиск модели…" value={search} onValueChange={setSearch}/><Select aria-label="Сортировка каталога" size="sm" value={sort} onValueChange={setSort} items={[{value:"recommended",label:"По названию"},{value:"price-up",label:"Сначала дешевле"},{value:"price-down",label:"Сначала дороже"}]}/></div></div>
+          <div className="section-head"><div><span className="eyebrow">05 — PARTS LIBRARY</span><h2>Быстрый подбор</h2></div><div className="catalog-controls"><Combobox aria-label="Быстрый выбор процессора" items={catalog.filter(p=>p.type==="cpu").map(p=>({value:p.id,label:p.name}))} onValueChange={(v)=>v&&setBuild(prev=>({...prev,cpu:v}))} empty="Процессор не найден"/><SearchField aria-label="Поиск по каталогу" placeholder="Поиск модели…" value={search} onValueChange={setSearch}/><Select aria-label="Сортировка каталога" size="sm" value={sort} onValueChange={setSort} items={[{value:"recommended",label:"По названию"},{value:"price-up",label:"Сначала дешевле"},{value:"price-down",label:"Сначала дороже"}]}/></div></div>
           <TabBar aria-label="Категории комплектующих" value={activeGroup} onValueChange={setActiveGroup} items={groups.map(g=>({value:g.id,label:g.short,icon:<g.icon size={15}/> }))}/>
           <ScrollArea className="catalog-scroll" bar={0}>
             <div className="catalog-grid">
