@@ -16,6 +16,10 @@ npm run build
 npm run preview
 ```
 
+## Публикация
+
+Проект публикуется через GitHub Actions. В репозитории откройте Settings → Pages и установите Source = GitHub Actions. После этого workflow Deploy to GitHub Pages автоматически собирает сайт и публикует его при каждом push в main.
+
 ## Что реализовано
 
 - Выбор CPU, GPU, материнской платы, RAM, SSD, блока питания, корпуса и охлаждения.
